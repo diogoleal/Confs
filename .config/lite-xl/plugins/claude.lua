@@ -2,11 +2,11 @@
 -- Claude Code from the command palette, through `claude -p` (your Claude Code
 -- login, no API key).
 --
---   claude:ask      question about the selection, or the whole file
---   claude:explain  explain the selection or file
---   claude:review   look for bugs in the selection or file
---   claude:edit     rewrite the selection (or file) following an instruction
---   claude:cancel   stop the running request
+--   ctrl+alt+a  claude:ask      question about the selection, or the whole file
+--   ctrl+alt+x  claude:explain  explain the selection or file
+--   ctrl+alt+v  claude:review   look for bugs in the selection or file
+--   ctrl+alt+e  claude:edit     rewrite the selection (or file) following an instruction
+--   ctrl+alt+c  claude:cancel   stop the running request
 --
 -- ask/explain/review answer in a "Claude" panel on the right and may read
 -- other project files (Read, Grep, Glob only). edit gets no tools and replaces
@@ -244,9 +244,11 @@ command.add(function() return running ~= nil end, {
   end,
 })
 
+-- Lite XL has no key chords; ctrl+alt+letter is free in Lite XL and Omarchy.
 keymap.add {
-  ["ctrl+k ctrl+a"] = "claude:ask",
-  ["ctrl+k ctrl+e"] = "claude:edit",
-  ["ctrl+k ctrl+x"] = "claude:explain",
-  ["ctrl+k ctrl+r"] = "claude:review",
+  ["ctrl+alt+a"] = "claude:ask",
+  ["ctrl+alt+e"] = "claude:edit",
+  ["ctrl+alt+x"] = "claude:explain",
+  ["ctrl+alt+v"] = "claude:review",
+  ["ctrl+alt+c"] = "claude:cancel",
 }

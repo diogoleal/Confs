@@ -30,11 +30,12 @@ config.plugins.drawwhitespace = { enabled = false }
 config.plugins.toolbarview = false
 config.plugins.linewrapping = { mode = "word", guide = false }
 
--- Sublime-style keys that Lite XL lacks by default
--- (ctrl+shift+p, ctrl+p, ctrl+d, ctrl+shift+d, ctrl+shift+k already match)
+-- Extra keys (Lite XL has no chords, so no Sublime-style ctrl+k sequences).
+-- ctrl+shift+p, ctrl+p, ctrl+d, ctrl+shift+d, ctrl+shift+k already match Sublime.
+-- Full table: README.md next to this file.
 keymap.add {
-  ["ctrl+k ctrl+b"] = "treeview:toggle",
-  ["alt+z"]         = "line-wrapping:toggle",
+  ["ctrl+b"] = "treeview:toggle",
+  ["alt+z"]  = "line-wrapping:toggle",
 }
 
 core.log_quiet("Loaded init.lua")
