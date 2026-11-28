@@ -130,7 +130,7 @@ clean:
 	rm -f ~/.config/kitty/kitty.conf
 	rm -f ~/.config/zellij/config.kdl
 	rm -f ~/.config/systemd/user/emacs.service
-	rm -f ~/.config/lite-xl/{init.lua,plugins/omarchy.lua}
+	rm -f ~/.config/lite-xl/{init.lua,plugins/omarchy.lua,plugins/claude.lua}
 	rm -f ~/.config/omarchy/hooks/{theme-set.d,font-set.d}/lite-xl-sync
 	sudo rm -f /etc/pacman.d/hooks/clean-cache.hook
 
@@ -145,5 +145,6 @@ lite-xl:
 	mkdir -p ~/.config/omarchy/hooks/theme-set.d ~/.config/omarchy/hooks/font-set.d
 	ln -sf $(DIR_CONF)/.config/lite-xl/init.lua $(HOME)/.config/lite-xl/init.lua
 	ln -sf $(DIR_CONF)/.config/lite-xl/plugins/omarchy.lua $(HOME)/.config/lite-xl/plugins/omarchy.lua
+	ln -sf $(DIR_CONF)/.config/lite-xl/plugins/claude.lua $(HOME)/.config/lite-xl/plugins/claude.lua
 	ln -sf $(DIR_CONF)/.config/omarchy/hooks/lite-xl-sync $(HOME)/.config/omarchy/hooks/theme-set.d/lite-xl-sync
 	ln -sf $(DIR_CONF)/.config/omarchy/hooks/lite-xl-sync $(HOME)/.config/omarchy/hooks/font-set.d/lite-xl-sync

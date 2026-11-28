@@ -23,7 +23,7 @@ This repo must live at `~/Workspace/Confs` — the `Makefile` hardcodes that pat
 | `arch` | Installs packages via `pacman`/`yay`, enables bluetooth, installs the pacman cache-cleaning hook |
 | `fish` | Installs Fisher + symlinks fish config/functions/completions, sets fish as the default shell |
 | `emacs` | Symlinks Emacs config and the Omarchy theme/font hook, installs and (re)starts the `emacs.service` user unit |
-| `lite-xl` | Installs Lite XL, symlinks its config and Omarchy theme plugin, and links the theme/font hook |
+| `lite-xl` | Installs Lite XL, symlinks its config, the Omarchy theme plugin and the Claude plugin, and links the theme/font hook |
 | `kitty` | Symlinks the kitty terminal config |
 | `zellij` | Symlinks the zellij config |
 | `kubectl` | Downloads `kubectl` into `~/bin` |
@@ -49,6 +49,10 @@ There is no test suite or lint step; CI is limited to `.github/workflows/opencod
 - **`lite-xl/`** — [Lite XL](https://lite-xl.com), a light, open source editor similar to Sublime Text
   - `init.lua` — 4-space soft tabs, 100-column ruler, trims trailing whitespace on save, hides build/venv folders, and adds Sublime keys (`Ctrl+K Ctrl+B` toggles the tree, `Alt+Z` toggles word wrap). `Ctrl+Shift+P`, `Ctrl+P`, `Ctrl+D` and `Ctrl+Shift+D`/`K` already work as in Sublime.
   - `plugins/omarchy.lua` — takes its colors from `omarchy-theme-color` and its font from `omarchy font current`. It checks a stamp file every second and re-syncs when the file changes, so a running editor follows `omarchy theme set` / `omarchy font set`. Run `omarchy:sync` from the command palette to re-sync by hand.
+  - `plugins/claude.lua` — Claude Code from the command palette, through `claude -p` (uses the Claude Code login, no API key). It works on the selection, or on the whole file when nothing is selected:
+    - `claude:ask` (`Ctrl+K Ctrl+A`), `claude:explain` (`Ctrl+K Ctrl+X`) and `claude:review` (`Ctrl+K Ctrl+R`) answer in a *Claude* panel on the right. They can read other project files (Read/Grep/Glob only).
+    - `claude:edit` (`Ctrl+K Ctrl+E`) rewrites the text following an instruction and replaces it in place, so `Ctrl+Z` undoes it. It gets no tools. If the file changed while Claude was answering, the result goes to the panel instead of being applied.
+    - `claude:cancel` stops a running request. `config.plugins.claude.model` picks the model.
 - **`systemd/user/`** — `emacs.service`, a user unit that runs the Emacs daemon with the graphical session so `emacsclient` (see the `e` fish function) attaches instantly. The first start installs every package, so it can take a few minutes.
 - **`omarchy/hooks/`** — linked into Omarchy's `theme-set.d` and `font-set.d` hooks: `emacs-sync` tells a running Emacs to re-read the Omarchy theme and font, and `lite-xl-sync` touches the stamp file that Lite XL checks.
 - **`htop/`, `pipewire/`** — present for reference/backup only, **not** wired to any `make` target:
