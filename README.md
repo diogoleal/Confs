@@ -23,7 +23,7 @@ This repo must live at `~/Workspace/Confs` — the `Makefile` hardcodes that pat
 | `arch` | Installs packages via `pacman`/`yay`, enables bluetooth, installs the pacman cache-cleaning hook |
 | `fish` | Installs Fisher + symlinks fish config/functions/completions, sets fish as the default shell |
 | `emacs` | Symlinks Emacs config and the Omarchy theme/font hook, installs and (re)starts the `emacs.service` user unit |
-| `lite-xl` | Installs Lite XL, symlinks its config, the Omarchy theme plugin and the Claude plugin, and links the theme/font hook |
+| `lite-xl` | Installs Lite XL, makes it Omarchy's default editor, symlinks its config, the Omarchy theme plugin and the Claude plugin, and links the theme/font hook |
 | `kitty` | Symlinks the kitty terminal config |
 | `zellij` | Symlinks the zellij config |
 | `kubectl` | Downloads `kubectl` into `~/bin` |

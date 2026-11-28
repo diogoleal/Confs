@@ -7,6 +7,23 @@ Qualquer comando também está na paleta, `Ctrl+Shift+P`.
 O Lite XL não aceita sequências de teclas (como `Ctrl+K Ctrl+B` do Sublime),
 então todo atalho é uma combinação só.
 
+## Editor padrão
+
+O `make lite-xl` deixa o Lite XL como editor padrão do Omarchy: grava
+`lite-xl-editor` em `~/.local/state/omarchy/defaults/editor` e aponta os tipos
+de texto para o `omarchy-launch-editor` (o `omarchy default editor` não tem uma
+opção para o Lite XL). O `lite-xl-editor` (em `.local/bin/`) só remove o `--`
+que o lançador passa antes dos arquivos. Para voltar: `omarchy default editor emacs`.
+
+## Realce de sintaxe
+
+O Lite XL traz só C, C++, CSS, HTML, JS, Lua, Markdown, Python e XML. O
+`make lite-xl` baixa os outros do [lite-xl-plugins](https://github.com/lite-xl/lite-xl-plugins),
+fixados no commit `LITE_XL_PLUGINS_REV`; a lista fica em `LITE_XL_LANGS` no
+`Makefile` (os nomes são os arquivos `plugins/language_<nome>.lua` de lá).
+HCL/Terraform (`language_hcl.lua`) e Dockerfile (`language_dockerfile.lua`)
+não existem lá e ficam neste repositório.
+
 ## Claude
 
 Agem no trecho selecionado ou, sem seleção, no arquivo inteiro.

@@ -1,0 +1,5 @@
+#!/bin/bash
+# Default-editor entry for Omarchy: omarchy-launch-editor runs `<editor> -- <files>`,
+# and Lite XL would open "--" as a file, so drop it. Linked by `make lite-xl`.
+[[ ${1:-} == -- ]] && shift
+exec lite-xl "$@"

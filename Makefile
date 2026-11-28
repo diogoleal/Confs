@@ -1,6 +1,8 @@
 DIR_CONF := $(HOME)/Workspace/Confs
 BIN := $(HOME)/bin
 LIB := $(HOME)/lib
+LITE_XL_PLUGINS_REV := 6e4aa640d679decd67d2c0b677ede52ef70a7bf9
+LITE_XL_LANGS := make sh yaml toml json go rust ini env diff kdl tex bib pkgbuild ssh_config ts
 
 all: setup arch fish kubectl emacs kitty zellij virt newsboat lite-xl
 pacman: all
@@ -131,6 +133,7 @@ clean:
 	rm -f ~/.config/zellij/config.kdl
 	rm -f ~/.config/systemd/user/emacs.service
 	rm -f ~/.config/lite-xl/{init.lua,plugins/omarchy.lua,plugins/claude.lua}
+	rm -f ~/.config/lite-xl/plugins/language_*.lua ~/.local/bin/lite-xl-editor
 	rm -f ~/.config/omarchy/hooks/{theme-set.d,font-set.d}/lite-xl-sync
 	sudo rm -f /etc/pacman.d/hooks/clean-cache.hook
 
@@ -146,5 +149,18 @@ lite-xl:
 	ln -sf $(DIR_CONF)/.config/lite-xl/init.lua $(HOME)/.config/lite-xl/init.lua
 	ln -sf $(DIR_CONF)/.config/lite-xl/plugins/omarchy.lua $(HOME)/.config/lite-xl/plugins/omarchy.lua
 	ln -sf $(DIR_CONF)/.config/lite-xl/plugins/claude.lua $(HOME)/.config/lite-xl/plugins/claude.lua
+	ln -sf $(DIR_CONF)/.config/lite-xl/plugins/language_hcl.lua $(HOME)/.config/lite-xl/plugins/language_hcl.lua
+	ln -sf $(DIR_CONF)/.config/lite-xl/plugins/language_dockerfile.lua $(HOME)/.config/lite-xl/plugins/language_dockerfile.lua
+	# Syntax plugins from lite-xl-plugins, pinned to a commit (bump LITE_XL_PLUGINS_REV to update).
+	for lang in $(LITE_XL_LANGS); do \
+		curl -fsSL -o $(HOME)/.config/lite-xl/plugins/language_$$lang.lua \
+			https://raw.githubusercontent.com/lite-xl/lite-xl-plugins/$(LITE_XL_PLUGINS_REV)/plugins/language_$$lang.lua || exit 1; \
+	done
+	# Omarchy's default editor; `omarchy default editor` has no Lite XL entry, but
+	# omarchy-launch-editor runs whatever command this state file names.
+	mkdir -p ~/.local/bin ~/.local/state/omarchy/defaults
+	ln -sf $(DIR_CONF)/.local/bin/lite-xl-editor $(HOME)/.local/bin/lite-xl-editor
+	printf 'lite-xl-editor\n' > $(HOME)/.local/state/omarchy/defaults/editor
+	omarchy-cmd-editor-mimetypes
 	ln -sf $(DIR_CONF)/.config/omarchy/hooks/lite-xl-sync $(HOME)/.config/omarchy/hooks/theme-set.d/lite-xl-sync
 	ln -sf $(DIR_CONF)/.config/omarchy/hooks/lite-xl-sync $(HOME)/.config/omarchy/hooks/font-set.d/lite-xl-sync
