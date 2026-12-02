@@ -21,6 +21,10 @@ notify-always no
 # Macros (tecla , + letra)
 macro v set browser "setsid -f mpv --really-quiet %u >/dev/null 2>&1" ; open-in-browser ; set browser "omarchy-launch-browser %u >/dev/null 2>&1 &"
 macro y set browser "printf %s %u | wl-copy" ; open-in-browser ; set browser "omarchy-launch-browser %u >/dev/null 2>&1 &"
+# ,i abre as imagens do artigo no Omaview; ,p mostra o artigo com as imagens
+# desenhadas no terminal (kitty/foot), via scripts em ~/.config/newsboat/scripts
+macro i pipe-to "~/.config/newsboat/scripts/images-viewer"
+macro p set pager "~/.config/newsboat/scripts/images-pager %f" ; open ; set pager&
 
 # --- Teclas estilo vim -------------------------------------------------------
 bind-key j down

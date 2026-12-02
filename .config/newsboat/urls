@@ -5,4 +5,14 @@
 https://github.com/basecamp/omarchy/releases.atom "~Omarchy releases" omarchy
 https://world.hey.com/dhh/feed.atom "~DHH" omarchy blogs
 https://archlinux.org/feeds/news/ "~Arch Linux news" linux
-https://hnrss.org/frontpage "~Hacker News" tech
+#https://hnrss.org/frontpage "~Hacker News" tech
+https://www.valinor.com.br/feed "~valinor" fantasy
+https://edhrec.com/articles/feed/ "~edhrec" MTG
+https://www.legionarios40k.com.br/feed/ "~legionarios40k" wargame
+https://www.pantaikan.com.br/blog-feed.xml "pantaikan" rpg
+https://recommander.cards/blog/rss.xml  "recommander" MTG
+https://sol2070.in/feed.xml "SOL" books
+https://anatopia.com.br/feed/ "anatopia" rpg
+https://www.oraculocinzento.com/blog-feed.xml "~oraculocinzento" rpg
+https://olddragon.com.br/noticias.atom "Old Dragon" rpg
+https://stephango.com/feed.xml "~Steph Ango - Obsidian"

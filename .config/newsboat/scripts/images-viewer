@@ -1,0 +1,25 @@
+#!/bin/bash
+# newsboat external-url-viewer: opens every image of the article in Omaview.
+# The article arrives on stdin; downloading happens in the background so
+# newsboat comes back right away.
+. "$(dirname "$(readlink -f "$0")")/common.sh"
+
+links=$(nb_image_links)
+if [[ -z $links ]]; then
+  notify-send -a Newsboat "Newsboat" "Este artigo não tem imagens."
+  exit 0
+fi
+
+dir=$(nb_tmpdir)
+(
+  files=()
+  while read -r n url; do
+    f=$(nb_fetch "$url" "$dir/$(printf %03d "$n")") && [[ -n $f ]] && files+=("$f")
+  done <<<"$links"
+  if ((${#files[@]})); then
+    omaview open "${files[@]}"
+  else
+    notify-send -a Newsboat "Newsboat" "Não consegui baixar as imagens."
+  fi
+) </dev/null >/dev/null 2>&1 &
+disown

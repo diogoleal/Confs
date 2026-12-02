@@ -1,0 +1,47 @@
+#!/bin/bash
+# newsboat pager: prints the article with its images drawn in the terminal
+# (kitty graphics, sixel in foot, or blocks elsewhere; chafa picks).
+# Images go right after the line holding their [image N (link #M)] marker;
+# any it cannot place go at the end. Scroll with the terminal's scrollback.
+. "$(dirname "$(readlink -f "$0")")/common.sh"
+article=$1
+
+cols=$(tput cols); rows=$(tput lines)
+width=$((cols < 100 ? cols : 100))
+height=$((rows * 2 / 3))
+
+declare -A img
+links=$(nb_image_links <"$article")
+if [[ -n $links ]]; then
+  dir=$(nb_tmpdir)
+  printf '\e[2mBaixando %d imagem(ns)…\e[0m\r' "$(wc -l <<<"$links")"
+  while read -r n url; do
+    nb_fetch "$url" "$dir/$n" >"$dir/$n.path" &
+  done <<<"$links"
+  wait
+  while read -r n _; do
+    p=$(<"$dir/$n.path"); [[ -n $p ]] && img[$n]=$p
+  done <<<"$links"
+fi
+
+draw() { chafa --size="${width}x${height}" --animate=off -- "$1" 2>/dev/null; echo; }
+
+clear
+declare -A shown
+while IFS= read -r line; do
+  [[ $line == "Links: " ]] && break
+  printf '%s\n' "$line"
+  rest=$line
+  while [[ $rest =~ \(link\ \#([0-9]+)\) ]]; do
+    n=${BASH_REMATCH[1]}
+    rest=${rest#*"${BASH_REMATCH[0]}"}
+    if [[ -n ${img[$n]} && -z ${shown[$n]} ]]; then draw "${img[$n]}"; shown[$n]=1; fi
+  done
+done <"$article"
+
+for n in $(printf '%s\n' "${!img[@]}" | sort -n); do
+  [[ -z ${shown[$n]} ]] && draw "${img[$n]}"
+done
+
+printf '\n\e[7m Fim do artigo · role com o scrollback do terminal · qualquer tecla volta \e[0m'
+read -rsn1

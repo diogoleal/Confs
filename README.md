@@ -8,7 +8,7 @@ Primarily built for Arch Linux (`make arch`), with legacy Fedora/Ubuntu targets 
 
 ```sh
 make <target>      # symlink/install one piece of config
-make all            # setup + arch + fish + kubectl + emacs + kitty + zellij + virt + lite-xl
+make all            # setup + arch + fish + kubectl + emacs + kitty + zellij + virt + newsboat + lite-xl
 make pacman          # alias for `make all`
 make clean           # remove the symlinks/binaries this Makefile created
 ```
@@ -26,6 +26,7 @@ This repo must live at `~/Workspace/Confs` — the `Makefile` hardcodes that pat
 | `lite-xl` | Installs Lite XL, makes it Omarchy's default editor, symlinks its config, the Omarchy theme plugin and the Claude plugin, and links the theme/font hook |
 | `kitty` | Symlinks the kitty terminal config |
 | `zellij` | Symlinks the zellij config |
+| `newsboat` | Symlinks the Newsboat config, feed list and image scripts |
 | `kubectl` | Downloads `kubectl` into `~/bin` |
 | `go` | Downloads and extracts the latest Go release into `~/bin` |
 | `flatpak` | Adds Flathub and installs a small set of Flatpak apps |
@@ -46,6 +47,11 @@ There is no test suite or lint step; CI is limited to `.github/workflows/opencod
   - `k9s.fish` — fish completion script for `k9s`
 - **`kitty/`** — kitty terminal config (`kitty.conf`; FiraCode font, splits layout, custom mouse/scroll/window/tab keybindings). `kitty.conf.mod` is untracked/local-only and not managed by `make`.
 - **`zellij/`** — zellij terminal multiplexer config (`config.kdl`). Patches just the default keybinds that collide with kitty's own OS-level shortcuts (`Ctrl+q`, `Ctrl+t`, `Alt+h`/`Alt+l`, `Ctrl+c`/`Ctrl+f` inside scroll/search/rename modes), leaving the rest of zellij's defaults untouched.
+- **`newsboat/`** — [Newsboat](https://newsboat.org) feed reader, set up for Omarchy
+  - `config` — colors from the terminal's ANSI palette (so it follows `omarchy theme set`), links open through `omarchy-launch-browser`, new items raise a desktop notification, vim-style keys. Macros (`,` then the letter): `,v` opens the link in mpv, `,y` copies it, `,i` opens the article's images in Omaview, `,p` shows the article with its images drawn in the terminal (needs `chafa`; scroll with the terminal's scrollback, any key goes back).
+  - `urls` — the feed list, one per line: `URL "~Name" tag...`
+  - `scripts/` — `images-viewer` and `images-pager`, used by `,i` and `,p`. Images are downloaded to `$XDG_RUNTIME_DIR/newsboat-images` and dropped after an hour.
+  - Launcher entry and the `Super + Shift + R` binding live outside this repo (`omarchy tui install`, `~/.config/hypr/bindings.lua`).
 - **`lite-xl/`** — [Lite XL](https://lite-xl.com), a light, open source editor similar to Sublime Text
   - `init.lua` — 4-space soft tabs, 100-column ruler, trims trailing whitespace on save, hides build/venv folders, and adds `Ctrl+B` (toggle the tree) and `Alt+Z` (toggle word wrap). Keyboard shortcuts: [`.config/lite-xl/README.md`](.config/lite-xl/README.md).
   - `plugins/omarchy.lua` — takes its colors from `omarchy-theme-color` and its font from `omarchy font current`. It checks a stamp file every second and re-syncs when the file changes, so a running editor follows `omarchy theme set` / `omarchy font set`. Run `omarchy:sync` from the command palette to re-sync by hand.
@@ -58,6 +64,21 @@ There is no test suite or lint step; CI is limited to `.github/workflows/opencod
 - **`htop/`, `pipewire/`** — present for reference/backup only, **not** wired to any `make` target:
   - `htop/htoprc` — htop UI/meter layout
   - `pipewire/pipewire.conf.d/99-input-denoising.conf` — adds an RNNoise-based "Noise Canceling source" filter-chain (via `librnnoise_ladspa.so`) for mic denoising
+
+### Terminal and tabs
+
+foot is the default terminal (`omarchy default terminal foot`; not wired to `make`). foot has no tabs by design, so tabs come from Hyprland window groups, which work for any window and are bound by Omarchy out of the box:
+
+| Keys | Action |
+|---|---|
+| `Super + G` | Turn the active window into a group (a tab bar appears on top), or ungroup it |
+| `Super + Alt + ←/→/↑/↓` | Move the active window into the group in that direction |
+| `Super + Alt + Tab` / `Super + Shift + Alt + Tab` | Next / previous tab in the group |
+| `Super + Alt + 1…5` | Jump to tab 1–5 |
+| `Super + Ctrl + ←/→` | Move focus between tabs |
+| `Super + Alt + G` | Take the active window out of its group |
+
+`omarchy menu keybindings --print | grep -i group` lists the current bindings.
 
 ### Other top-level paths
 

@@ -32,7 +32,7 @@ arch:
 		virt-manager nerdctl rootlesskit packagekit \
 		jami-qt discord telegram-desktop fluxcd aws-cli-v2 zellij \
 		cups cups-pk-helper kimageformats ddcutil \
-		i2c-tools qt6ct qt5ct kustomize nodejs newsboat
+		i2c-tools qt6ct qt5ct kustomize nodejs newsboat chafa
 
 	yay -S --noconfirm --answerclean \
 		xfe cockatrice dsearch-bin
@@ -141,6 +141,7 @@ newsboat:
 	mkdir -p ~/.config/newsboat
 	ln -sf $(DIR_CONF)/.config/newsboat/config ~/.config/newsboat/config
 	ln -sf $(DIR_CONF)/.config/newsboat/urls ~/.config/newsboat/urls
+	ln -sfn $(DIR_CONF)/.config/newsboat/scripts ~/.config/newsboat/scripts
 
 lite-xl:
 	sudo pacman -S --needed --noconfirm lite-xl
