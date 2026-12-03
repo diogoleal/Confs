@@ -80,6 +80,18 @@ foot is the default terminal (`omarchy default terminal foot`; not wired to `mak
 
 `omarchy menu keybindings --print | grep -i group` lists the current bindings.
 
+### Keyboard lighting (X-Bows)
+
+The X-Bows ergonomic keyboard (USB `320f:5055`, Evision controller) handles its RGB lighting in its own firmware. Linux has no backlight device for it and nothing in this repo touches it, so the lighting is set with the keyboard's `Fn` shortcuts. These are the X-Bows Lite shortcuts, taken from [Keyceo's review](https://www.keyceo.com/a-comfortable-support-convenient-typing-x-bows-lite-ergonomic-mechanical-keyboar.html):
+
+| Keys | Action |
+|---|---|
+| `Fn + \` | Next lighting effect (16 in all) |
+| `Fn + ↑` / `Fn + ↓` | Brightness up / down |
+| `Fn + ←` / `Fn + →` | Effect speed |
+
+The X-Bows Knight shortcuts (`Fn + Tab`, `Fn + Q/W/E/A/S/D`) do not work on this keyboard: the Knight runs QMK firmware, and this one has an Evision controller.
+
 ### Other top-level paths
 
 - **`.emacs.d/`** — Emacs config (`package.el` + `use-package`): `init.el`, `early-init.el`, `lisp/omarchy.el`. Guia completo com atalhos em [`.emacs.d/README.md`](.emacs.d/README.md)
