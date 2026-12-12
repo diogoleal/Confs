@@ -165,10 +165,20 @@
         dashboard-items '((recents  . 5)
                           (projects . 5)
                           (bookmarks . 5)))
-  (dashboard-setup-startup-hook)
-  ;; emacsclient frames of the daemon start on the dashboard too.
-  (setq initial-buffer-choice
-        (lambda () (get-buffer-create dashboard-buffer-name))))
+  ;; Only show the dashboard in graphical frames; `emacs -nw' or a terminal
+  ;; session starts on *scratch*. The daemon has no frame yet, so it keeps the
+  ;; hook and decides per client frame below.
+  (when (or (daemonp) (display-graphic-p))
+    (dashboard-setup-startup-hook))
+  ;; emacsclient frames of the daemon start on the dashboard too (GUI only).
+  ;; Only set it for the daemon: in a normal session it would also be shown
+  ;; next to files passed on the command line, splitting the window.
+  (when (daemonp)
+    (setq initial-buffer-choice
+          (lambda ()
+            (get-buffer-create (if (display-graphic-p)
+                                   dashboard-buffer-name
+                                 "*scratch*"))))))
 
 (use-package treemacs
   :defer t
