@@ -1,0 +1,90 @@
+% Documento acadêmico no padrão ABNT (NBR 14724, 6023, 10520, 6024, 6027)
+% Compilar: latexmk -pdf (no Emacs: C-c C-c LatexMk)
+\documentclass[
+  12pt,              % fonte 12 (NBR 14724)
+  oneside,           % impressão só no anverso
+  a4paper,
+  english,           % idiomas extras (o último é o principal)
+  brazil,
+]{abntex2}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{indentfirst}   % recuo no 1º parágrafo
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{listings}      % trechos de código / YAML / pipelines
+\usepackage[alf]{abntex2cite} % citações autor-data (NBR 10520)
+
+\lstset{basicstyle=\ttfamily\small, breaklines=true, frame=single}
+
+% --- Dados do trabalho ----------------------------------------------------
+\titulo{Título do Trabalho}
+\autor{Nome do Aluno}
+\local{Cidade}
+\data{\the\year}
+\instituicao{%
+  Nome da Instituição
+  \par
+  Curso
+}
+\tipotrabalho{Projeto Integrado}
+\preambulo{Projeto Integrado apresentado ao curso de \ldots{} como requisito
+  parcial para aprovação no semestre.}
+\orientador{Nome do Tutor}
+
+% --- PDF ------------------------------------------------------------------
+\makeatletter
+\hypersetup{
+  pdftitle={\@title},
+  pdfauthor={\@author},
+  colorlinks=true, linkcolor=black, citecolor=black, urlcolor=blue,
+}
+\makeatother
+
+\setlength{\parindent}{1.25cm}  % recuo de 1,25 cm
+\setlength{\parskip}{0pt}
+
+\makeindex
+
+\begin{document}
+\selectlanguage{brazil}
+\frenchspacing
+
+% --- Elementos pré-textuais -----------------------------------------------
+\imprimircapa
+\imprimirfolhaderosto
+
+\begin{resumo}
+  Texto do resumo em parágrafo único, de 150 a 500 palavras.
+
+  \textbf{Palavras-chave}: palavra 1. palavra 2. palavra 3.
+\end{resumo}
+
+\pdfbookmark[0]{\listfigurename}{lof}
+\listoffigures*
+\cleardoublepage
+
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\cleardoublepage
+
+% --- Elementos textuais ---------------------------------------------------
+\textual
+
+\chapter{Introdução}
+Texto. Exemplo de citação indireta \cite{chave} e direta \citeonline{chave}.
+
+\chapter{Desenvolvimento}
+\section{Seção}
+Texto.
+
+\chapter{Conclusão}
+Texto.
+
+% --- Elementos pós-textuais -----------------------------------------------
+\postextual
+\bibliography{referencias}
+
+\end{document}

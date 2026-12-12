@@ -267,6 +267,82 @@
   (setq markdown-fontify-code-blocks-natively t)
   (setq markdown-enable-math t))
 
+;;; LaTeX (ABNT through abnTeX2)
+;; TeX Live, latexmk, texlab and the pt_BR dictionary come from `make latex'.
+;; New document: M-x my-abntex2-new, then C-c C-c (latexmk) and C-c C-v (view).
+(use-package tex
+  :ensure auctex
+  :mode ("\\.tex\\'" . LaTeX-mode)
+  :hook ((LaTeX-mode . turn-on-reftex)
+         (LaTeX-mode . LaTeX-math-mode)
+         (LaTeX-mode . TeX-source-correlate-mode)
+         (LaTeX-mode . visual-line-mode)
+         (LaTeX-mode . my-latex-pt-br))
+  :custom
+  (TeX-auto-save t)
+  (TeX-parse-self t)
+  (TeX-master nil)                      ; asks for the master file once
+  (TeX-PDF-mode t)
+  (TeX-save-query nil)
+  (TeX-source-correlate-start-server t)
+  (TeX-view-program-selection '((output-pdf "PDF Tools")))
+  (TeX-electric-sub-and-superscript t)
+  (LaTeX-babel-hyphen nil)
+  (reftex-plug-into-AUCTeX t)
+  :config
+  ;; abnTeX2 needs several bibtex/makeindex passes; latexmk does them all.
+  (add-to-list 'TeX-command-list
+               '("LatexMk" "latexmk -pdf -interaction=nonstopmode -synctex=1 %t"
+                 TeX-run-TeX nil (LaTeX-mode) :help "Build with latexmk"))
+  (add-to-list 'TeX-command-list
+               '("LatexMk clean" "latexmk -c %t"
+                 TeX-run-command nil (LaTeX-mode) :help "Remove auxiliary files"))
+  (add-hook 'LaTeX-mode-hook (lambda () (setq TeX-command-default "LatexMk")))
+  ;; Reload the PDF after each build.
+  (add-hook 'TeX-after-compilation-finished-functions
+            #'TeX-revert-document-buffer))
+
+(defun my-latex-pt-br ()
+  "Spell check in Brazilian Portuguese when the dictionary is installed."
+  (when (and (executable-find "hunspell")
+             (file-exists-p "/usr/share/hunspell/pt_BR.dic"))
+    (setq-local ispell-program-name "hunspell"
+                ispell-local-dictionary "pt_BR")
+    (flyspell-mode 1)))
+
+;; abntex2cite citation commands in the RefTeX menu (C-c [).
+(with-eval-after-load 'reftex
+  (setq reftex-cite-format
+        '((?c . "\\cite{%l}")              ; (SOBRENOME, 2024)
+          (?o . "\\citeonline{%l}")        ; Sobrenome (2024)
+          (?a . "\\apud{%l}{}")            ; citação de citação
+          (?n . "\\citen{%l}")
+          (?y . "\\citeyear{%l}"))))
+
+(use-package pdf-tools
+  :magic ("%PDF" . pdf-view-mode)
+  :config
+  (pdf-tools-install :no-query)
+  (setq-default pdf-view-display-size 'fit-page))
+
+(defvar my-abntex2-template
+  (expand-file-name "templates/abntex2.tex" user-emacs-directory)
+  "Skeleton of an ABNT document using the abntex2 class.")
+
+(defun my-abntex2-new (file)
+  "Create FILE from `my-abntex2-template' plus an empty referencias.bib."
+  (interactive "FNovo documento ABNT (.tex): ")
+  (let ((file (if (string-suffix-p ".tex" file) file (concat file ".tex"))))
+    (when (file-exists-p file)
+      (user-error "%s já existe" file))
+    (make-directory (file-name-directory (expand-file-name file)) t)
+    (copy-file my-abntex2-template file)
+    (let ((bib (expand-file-name "referencias.bib" (file-name-directory
+                                                     (expand-file-name file)))))
+      (unless (file-exists-p bib)
+        (write-region "" nil bib)))
+    (find-file file)))
+
 ;; LSP through the servers installed by `make arch'.
 (use-package eglot
   :ensure nil
@@ -277,11 +353,17 @@
           yaml-mode yaml-ts-mode
           js-json-mode json-ts-mode)
          . eglot-ensure)
+  ;; texlab only when installed, so LaTeX works without `make latex' too.
+  :init
+  (add-hook 'LaTeX-mode-hook
+            (lambda () (when (executable-find "texlab") (eglot-ensure))))
   :bind (:map eglot-mode-map
               ("C-c l r" . eglot-rename)
               ("C-c l a" . eglot-code-actions)
               ("C-c l f" . eglot-format)
               ("C-c l d" . eldoc-doc-buffer))
+  :config
+  (add-to-list 'eglot-server-programs '((LaTeX-mode plain-TeX-mode) . ("texlab")))
   :custom
   (eglot-autoshutdown t)
   (eglot-events-buffer-config '(:size 0 :format full)))

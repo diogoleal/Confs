@@ -4,10 +4,10 @@ LIB := $(HOME)/lib
 LITE_XL_PLUGINS_REV := 6e4aa640d679decd67d2c0b677ede52ef70a7bf9
 LITE_XL_LANGS := make sh yaml toml json go rust ini env diff kdl tex bib pkgbuild ssh_config ts
 
-all: setup arch fish kubectl k3s emacs kitty zellij virt newsboat lite-xl
+all: setup arch fish kubectl k3s emacs latex kitty zellij virt newsboat lite-xl
 pacman: all
 
-.PHONY: all setup fish flatpak kubectl k3s go emacs kitty zellij virt krew-install pacman ubuntu fedora arch clean newsboat lite-xl
+.PHONY: all setup fish flatpak kubectl k3s go emacs latex kitty zellij virt krew-install pacman ubuntu fedora arch clean newsboat lite-xl
 
 krew-install:
 	@set -x; \
@@ -130,6 +130,19 @@ emacs:
 	systemctl --user reenable emacs.service
 	systemctl --user restart emacs.service
 
+latex:
+	# TeX Live with abnTeX2 (texlive-publishers), Portuguese babel, latexmk,
+	# the texlab LSP, and pdf-tools build deps.
+	sudo pacman -S --needed --noconfirm texlive-basic texlive-latex \
+		texlive-latexrecommended texlive-latexextra texlive-fontsrecommended \
+		texlive-fontsextra texlive-langportuguese texlive-langenglish \
+		texlive-publishers texlive-bibtexextra texlive-binextra \
+		texlive-pictures texlive-science biber texlab \
+		hunspell poppler-glib base-devel
+	yay -S --needed --noconfirm --answerclean None hunspell-pt-br
+	mkdir -p ~/.emacs.d/templates
+	ln -sf $(DIR_CONF)/.emacs.d/templates/abntex2.tex $(HOME)/.emacs.d/templates/abntex2.tex
+
 kitty:
 	ln -sf $(DIR_CONF)/.config/kitty/kitty.conf ~/.config/kitty/kitty.conf
 
@@ -147,7 +160,7 @@ clean:
 	rm -f $(HOME)/.kube/k3s.yaml
 	rm -rf $(BIN)/go
 	rm -rf ~/.config/fish/{functions/alias.fish,config.fish,completions/k9s.fish}
-	rm -f ~/.emacs.d/{init.el,early-init.el,lisp/omarchy.el}
+	rm -f ~/.emacs.d/{init.el,early-init.el,lisp/omarchy.el,templates/abntex2.tex}
 	rm -f ~/.config/omarchy/hooks/{theme-set.d,font-set.d}/emacs-sync
 	rm -f ~/.config/kitty/kitty.conf
 	rm -f ~/.config/zellij/config.kdl
