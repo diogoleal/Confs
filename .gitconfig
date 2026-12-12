@@ -1,6 +1,3 @@
-[includeIf "gitdir:/home/diogo/Workspace/Embraer/**"]
-  path = /home/diogo/Workspace/Embraer/gitconfig
-
  [includeIf "gitdir:/home/diogo/Workspace/personal/**"]
   path = /home/diogo/Workspace/personal/gitconfig
 
@@ -35,7 +32,7 @@
 # [diff]
 #     colorMoved = default
 [pull]
-    rebase = false
+	rebase = true
 [alias]
     a = add --all
     ai = add -i
@@ -167,7 +164,6 @@
     serve = !git daemon --reuseaddr --verbose  --base-path=. --export-all ./.git
     snapshot = !git stash save "snapshot: $(date)" && git stash apply "stash@{0}"
 
-
 # INCLUDES
 # --------
 # Local/Private config goes in the include
@@ -226,5 +222,11 @@
 #	email = diogo.andrade@redspark.io
 #	name = Diogo Leal Andrade
 [user]
-	name = Diogo
+	name = Diogo Leal
 	email = diogo@diogoleal.com
+[credential "https://github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential
