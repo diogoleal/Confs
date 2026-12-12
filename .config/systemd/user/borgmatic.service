@@ -1,0 +1,14 @@
+[Unit]
+Description=borgmatic backup to BorgBase
+Wants=network-online.target
+After=network-online.target
+ConditionACPower=true
+
+[Service]
+Type=oneshot
+Nice=19
+CPUSchedulingPolicy=batch
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+IOWeight=100
+ExecStart=/usr/bin/borgmatic --verbosity -2 --syslog-verbosity 1

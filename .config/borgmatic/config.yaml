@@ -1,0 +1,79 @@
+# borgmatic -> BorgBase (he2y3162). Linked to ~/.config/borgmatic/config.yaml by `make borgmatic`.
+
+source_directories:
+    - /home/diogo
+
+repositories:
+    - path: ssh://he2y3162@he2y3162.repo.borgbase.com/./repo
+      label: borgbase
+
+# Dedicated key with no passphrase so the systemd timer runs unattended.
+ssh_command: ssh -i /home/diogo/.ssh/borgbase_ed25519 -o IdentitiesOnly=yes -o BatchMode=yes
+
+# Passphrase lives in the GNOME keyring (store it with `make borgmatic-passphrase`).
+encryption_passcommand: secret-tool lookup service borgmatic repo he2y3162
+
+compression: auto,zstd
+one_file_system: true
+exclude_caches: true
+exclude_if_present:
+    - .nobackup
+
+exclude_patterns:
+    # Caches and reinstallable toolchains/packages
+    - /home/diogo/.cache
+    - /home/diogo/.npm
+    - /home/diogo/.cargo
+    - /home/diogo/go
+    - /home/diogo/.local/share/mise
+    - /home/diogo/.local/share/uv
+    - /home/diogo/.local/share/nvim
+    - /home/diogo/.local/share/zed
+    - /home/diogo/.local/zed.app
+    - /home/diogo/.local/share/containers
+    - /home/diogo/.local/share/libvirt
+    - /home/diogo/.local/share/Trash
+    - /home/diogo/.local/share/TelegramDesktop
+    - /home/diogo/.local/share/helm
+    - /home/diogo/.local/share/omastore
+    - /home/diogo/.local/state
+    # Not worth backing up (BorgBase quota is 10 GB)
+    - /home/diogo/Workspace
+    - /home/diogo/Documents/Obsidian
+    - /home/diogo/.emacs.d
+    - /home/diogo/Downloads
+    - /home/diogo/Music
+    - /home/diogo/Videos
+    - /home/diogo/Projects
+    - /home/diogo/.config/omarchy
+    # Browsers not worth backing up
+    - /home/diogo/.config/vivaldi
+    - /home/diogo/.config/chromium
+    # Browser/Electron caches (keep profiles, drop rebuildable data)
+    - /home/diogo/.config/*/Cache
+    - /home/diogo/.config/*/Code Cache
+    - /home/diogo/.config/*/GPUCache
+    - /home/diogo/.config/*/*/Cache
+    - /home/diogo/.config/*/*/Code Cache
+    - /home/diogo/.config/*/Service Worker/CacheStorage
+    - /home/diogo/.config/*/*/Service Worker/CacheStorage
+    # Large downloaded media in $HOME
+    - /home/diogo/*.mp4
+    - /home/diogo/*.webm
+    - /home/diogo/*.mkv
+    - '**/node_modules'
+    - '**/.venv'
+    - '**/__pycache__'
+
+keep_daily: 7
+keep_weekly: 4
+keep_monthly: 6
+keep_yearly: 1
+
+checks:
+    - name: repository
+      frequency: 2 weeks
+    - name: archives
+      frequency: 1 month
+
+check_last: 3

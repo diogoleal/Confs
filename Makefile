@@ -7,7 +7,7 @@ LITE_XL_LANGS := make sh yaml toml json go rust ini env diff kdl tex bib pkgbuil
 all: setup arch fish kubectl k3s emacs latex kitty zellij virt newsboat lite-xl
 pacman: all
 
-.PHONY: all setup fish flatpak kubectl k3s go emacs latex kitty zellij virt krew-install pacman ubuntu fedora arch clean newsboat lite-xl
+.PHONY: all setup fish flatpak kubectl k3s go emacs latex kitty zellij virt krew-install pacman ubuntu fedora arch clean borgmatic borgmatic-passphrase newsboat lite-xl
 
 krew-install:
 	@set -x; \
@@ -150,6 +150,24 @@ zellij:
 	mkdir -p ~/.config/zellij
 	ln -sf $(DIR_CONF)/.config/zellij/config.kdl ~/.config/zellij/config.kdl
 
+borgmatic:
+	sudo pacman -S --needed --noconfirm borgmatic borg libsecret
+	mkdir -p ~/.config/borgmatic ~/.config/systemd/user/
+	ln -sf $(DIR_CONF)/.config/borgmatic/config.yaml $(HOME)/.config/borgmatic/config.yaml
+	# Dedicated passwordless key for the timer; add the .pub to the BorgBase repo.
+	[ -f $(HOME)/.ssh/borgbase_ed25519 ] || ssh-keygen -t ed25519 -N '' -C borgmatic@$$(hostname) -f $(HOME)/.ssh/borgbase_ed25519
+	# Copied, not linked: systemctl reenable deletes a unit that is a symlink.
+	install -m 644 $(DIR_CONF)/.config/systemd/user/borgmatic.service $(HOME)/.config/systemd/user/borgmatic.service
+	install -m 644 $(DIR_CONF)/.config/systemd/user/borgmatic.timer $(HOME)/.config/systemd/user/borgmatic.timer
+	systemctl --user daemon-reload
+	systemctl --user reenable borgmatic.timer
+	systemctl --user restart borgmatic.timer
+	borgmatic config validate
+
+# Stores the repo passphrase in the GNOME keyring (prompts for it).
+borgmatic-passphrase:
+	secret-tool store --label='borgmatic BorgBase he2y3162' service borgmatic repo he2y3162
+
 virt:
 	sudo pacman -S --needed --noconfirm qemu-full virt-manager virt-viewer dnsmasq vde2 openbsd-netcat libvirt
 	sudo systemctl enable --now libvirtd
@@ -165,6 +183,8 @@ clean:
 	rm -f ~/.config/kitty/kitty.conf
 	rm -f ~/.config/zellij/config.kdl
 	rm -f ~/.config/systemd/user/emacs.service
+	systemctl --user disable --now borgmatic.timer || true
+	rm -f ~/.config/borgmatic/config.yaml ~/.config/systemd/user/borgmatic.{service,timer}
 	rm -f ~/.config/lite-xl/{init.lua,plugins/omarchy.lua,plugins/claude.lua}
 	rm -f ~/.config/lite-xl/plugins/language_*.lua ~/.local/bin/lite-xl-editor
 	rm -f ~/.config/omarchy/hooks/{theme-set.d,font-set.d}/lite-xl-sync
