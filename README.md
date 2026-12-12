@@ -8,7 +8,7 @@ Primarily built for Arch Linux (`make arch`), with legacy Fedora/Ubuntu targets 
 
 ```sh
 make <target>      # symlink/install one piece of config
-make all            # setup + arch + fish + kubectl + emacs + kitty + zellij + virt + newsboat + lite-xl
+make all            # setup + arch + fish + kubectl + k3s + emacs + kitty + zellij + virt + newsboat + lite-xl
 make pacman          # alias for `make all`
 make clean           # remove the symlinks/binaries this Makefile created
 ```
@@ -28,6 +28,7 @@ This repo must live at `~/Workspace/Confs` — the `Makefile` hardcodes that pat
 | `zellij` | Symlinks the zellij config |
 | `newsboat` | Symlinks the Newsboat config, feed list and image scripts |
 | `kubectl` | Downloads `kubectl` into `~/bin` |
+| `k3s` | Installs k3s for local tests (no start on boot: `sudo systemctl start/stop k3s`; no traefik), opens its networks in ufw, writes `~/.kube/k3s.yaml` with context `k3s` |
 | `go` | Downloads and extracts the latest Go release into `~/bin` |
 | `flatpak` | Adds Flathub and installs a small set of Flatpak apps |
 | `virt` | Installs QEMU/KVM + `virt-manager`, enables `libvirtd` |
@@ -41,7 +42,7 @@ There is no test suite or lint step; CI is limited to `.github/workflows/opencod
 ### `.config/`
 
 - **`fish/`** — fish shell config (the default shell once `make fish` runs)
-  - `config.fish` — PATH setup, `direnv`/`pyenv`/`kubectl` completion hooks, small helper functions (`e` for emacsclient, `S`/`_` for sudo, `tempo`/`myip`/`sprunge`), env vars for containerd and libvirt
+  - `config.fish` — PATH setup, `direnv`/`pyenv`/`kubectl` completion hooks, `KUBECONFIG` (`~/.kube/config` + `~/.kube/k3s.yaml`, switch with `kubectx`/`kubens`), small helper functions (`e` for emacsclient, `S`/`_` for sudo, `tempo`/`myip`/`sprunge`), env vars for containerd and libvirt
   - `functions/alias.fish` — extra shell functions (`tchau` to power off, `v` for vim, plus duplicates of a few helpers above)
   - `functions/mantainer_void.fish` — helper to sync a local `void-packages` checkout with upstream
   - `k9s.fish` — fish completion script for `k9s`

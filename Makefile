@@ -4,10 +4,10 @@ LIB := $(HOME)/lib
 LITE_XL_PLUGINS_REV := 6e4aa640d679decd67d2c0b677ede52ef70a7bf9
 LITE_XL_LANGS := make sh yaml toml json go rust ini env diff kdl tex bib pkgbuild ssh_config ts
 
-all: setup arch fish kubectl emacs kitty zellij virt newsboat lite-xl
+all: setup arch fish kubectl k3s emacs kitty zellij virt newsboat lite-xl
 pacman: all
 
-.PHONY: all setup fish flatpak kubectl go emacs kitty zellij virt krew-install pacman ubuntu fedora arch clean newsboat lite-xl
+.PHONY: all setup fish flatpak kubectl k3s go emacs kitty zellij virt krew-install pacman ubuntu fedora arch clean newsboat lite-xl
 
 krew-install:
 	@set -x; \
@@ -32,7 +32,7 @@ arch:
 		virt-manager nerdctl rootlesskit packagekit \
 		jami-qt discord telegram-desktop fluxcd aws-cli-v2 zellij \
 		cups cups-pk-helper kimageformats ddcutil \
-		i2c-tools qt6ct qt5ct kustomize nodejs newsboat chafa
+		i2c-tools qt6ct qt5ct kustomize nodejs kubectx obsidian newsboat chafa
 
 	yay -S --noconfirm --answerclean \
 		xfe cockatrice dsearch-bin
@@ -85,6 +85,24 @@ kubectl:
 	install -m 755 kubectl $(BIN)/kubectl
 	rm -f kubectl
 
+k3s:
+	# No boot start (start/stop by hand), no kubectl symlink (keeps /usr/bin/kubectl), no traefik.
+	curl -sfL https://get.k3s.io | \
+		INSTALL_K3S_SKIP_ENABLE=true INSTALL_K3S_SYMLINK=skip \
+		sh -s - --disable traefik
+	# Pod and service networks, otherwise ufw drops in-cluster traffic.
+	if command -v ufw >/dev/null; then \
+		sudo ufw allow 6443/tcp && \
+		sudo ufw allow from 10.42.0.0/16 to any && \
+		sudo ufw allow from 10.43.0.0/16 to any; \
+	fi
+	sudo systemctl start k3s
+	# Separate kubeconfig with context "k3s"; config.fish adds it to KUBECONFIG.
+	mkdir -p $(HOME)/.kube
+	for i in $$(seq 1 30); do sudo test -f /etc/rancher/k3s/k3s.yaml && break; sleep 1; done
+	sudo cat /etc/rancher/k3s/k3s.yaml | sed 's/\bdefault\b/k3s/g' > $(HOME)/.kube/k3s.yaml
+	chmod 600 $(HOME)/.kube/k3s.yaml
+
 go:
 	@set -x; \
 	TMP_DIR=$$(mktemp -d); \
@@ -125,6 +143,8 @@ virt:
 
 clean:
 	rm -f $(BIN)/kubectl
+	[ -x /usr/local/bin/k3s-uninstall.sh ] && /usr/local/bin/k3s-uninstall.sh || true
+	rm -f $(HOME)/.kube/k3s.yaml
 	rm -rf $(BIN)/go
 	rm -rf ~/.config/fish/{functions/alias.fish,config.fish,completions/k9s.fish}
 	rm -f ~/.emacs.d/{init.el,early-init.el,lisp/omarchy.el}

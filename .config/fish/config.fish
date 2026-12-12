@@ -28,6 +28,8 @@ function sprunge
 end
 
 kubectl completion fish | source
+# Cloud contexts + local k3s (make k3s). Switch with kubectx/kubens.
+set -gx KUBECONFIG $HOME/.kube/config:$HOME/.kube/k3s.yaml
 
 set -gx PATH $PATH $HOME/.krew/bin
 pyenv init - fish | source
