@@ -23,7 +23,7 @@ This repo must live at `~/Workspace/Confs` — the `Makefile` hardcodes that pat
 | `arch` | Installs packages via `pacman`/`yay`, enables bluetooth, installs the pacman cache-cleaning hook |
 | `fish` | Installs Fisher + symlinks fish config/functions/completions, sets fish as the default shell |
 | `emacs` | Symlinks Emacs config and the Omarchy theme/font hook, installs and (re)starts the `emacs.service` user unit |
-| `lite-xl` | Installs Lite XL, makes it Omarchy's default editor, symlinks its config, the Omarchy theme plugin and the Claude plugin, and links the theme/font hook |
+| `lite-xl` | Installs Lite XL, makes it Omarchy's default editor, symlinks its config, the Omarchy theme plugin and the Claude plugin, downloads pinned syntax and editing plugins plus LSP (with pyright, bash-language-server, shellcheck and marksman for Python, Bash and Markdown), and links the theme/font hook |
 | `kitty` | Symlinks the kitty terminal config |
 | `zellij` | Symlinks the zellij config |
 | `newsboat` | Symlinks the Newsboat config, feed list and image scripts |
@@ -54,7 +54,7 @@ There is no test suite or lint step; CI is limited to `.github/workflows/opencod
   - `scripts/` — `images-viewer` and `images-pager`, used by `,i` and `,p`. Images are downloaded to `$XDG_RUNTIME_DIR/newsboat-images` and dropped after an hour.
   - Launcher entry and the `Super + Shift + R` binding live outside this repo (`omarchy tui install`, `~/.config/hypr/bindings.lua`).
 - **`lite-xl/`** — [Lite XL](https://lite-xl.com), a light, open source editor similar to Sublime Text
-  - `init.lua` — 4-space soft tabs, 100-column ruler, trims trailing whitespace on save, hides build/venv folders, and adds `Ctrl+B` (toggle the tree) and `Alt+Z` (toggle word wrap). Keyboard shortcuts: [`.config/lite-xl/README.md`](.config/lite-xl/README.md).
+  - `init.lua` — 4-space soft tabs, 100-column ruler, trims trailing whitespace on save, hides build/venv folders, uses UI scale 1 (Omarchy's `GDK_SCALE=2` made it twice as big), sets up the Python, Bash and Markdown language servers, and adds `Ctrl+B` (toggle the tree) and `Alt+Z` (toggle word wrap). Keyboard shortcuts: [`.config/lite-xl/README.md`](.config/lite-xl/README.md).
   - `plugins/omarchy.lua` — takes its colors from `omarchy-theme-color` and its font from `omarchy font current`. It checks a stamp file every second and re-syncs when the file changes, so a running editor follows `omarchy theme set` / `omarchy font set`. Run `omarchy:sync` from the command palette to re-sync by hand.
   - `plugins/claude.lua` — Claude Code from the command palette, through `claude -p` (uses the Claude Code login, no API key). It works on the selection, or on the whole file when nothing is selected:
     - `claude:ask` (`Ctrl+Alt+A`), `claude:explain` (`Ctrl+Alt+X`) and `claude:review` (`Ctrl+Alt+V`) answer in a *Claude* panel on the right. They can read other project files (Read/Grep/Glob only).

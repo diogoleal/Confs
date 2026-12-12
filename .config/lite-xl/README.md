@@ -24,6 +24,49 @@ fixados no commit `LITE_XL_PLUGINS_REV`; a lista fica em `LITE_XL_LANGS` no
 HCL/Terraform (`language_hcl.lua`) e Dockerfile (`language_dockerfile.lua`)
 não existem lá e ficam neste repositório.
 
+## Plugins
+
+O `make lite-xl` baixa, todos fixados num commit:
+
+- do lite-xl-plugins (`LITE_XL_EXTRAS`): `bracketmatch` (destaca o par de
+  parênteses), `autoinsert` (fecha parênteses e aspas), `selectionhighlight`
+  (destaca as outras ocorrências da seleção) e `minimap`;
+- com repositório próprio (`LITE_XL_GIT`): `lsp` e a biblioteca `widget` que ele
+  usa, e `gitdiff_highlight` (marca na margem as linhas alteradas no git).
+
+Para instalar outro, ponha o nome em `LITE_XL_EXTRAS` (ou `url,commit,caminho`
+em `LITE_XL_GIT`) e rode `make lite-xl`.
+
+## Python, Bash e Markdown (LSP)
+
+O plugin `lsp` conversa com servidores de linguagem instalados pelo pacman e
+configurados no `init.lua`:
+
+| Linguagem | Servidor | Arquivos |
+|---|---|---|
+| Python | `pyright` | `.py`, `.pyi` |
+| Bash | `bash-language-server` + `shellcheck` | `.sh`, `.bash`, `.bashrc`, `.bash_profile`, `PKGBUILD` |
+| Markdown | `marksman` | `.md`, `.markdown` |
+
+Os erros aparecem sublinhados no código; passar o mouse mostra a mensagem.
+
+| Atalho | O que faz |
+|---|---|
+| `Ctrl+Space` | Autocompletar |
+| `Ctrl+Shift+Space` | Assinatura da função |
+| `Alt+A` / `Alt+Shift+A` | Documentação do símbolo (popup / aba) |
+| `Alt+D` / `Alt+Shift+D` | Ir para a definição / implementação |
+| `Alt+F` | Referências |
+| `Alt+R` | Renomear o símbolo |
+| `Alt+S` / `Alt+Shift+S` | Símbolos do arquivo / do projeto |
+| `Alt+C` | Hierarquia de chamadas |
+| `Alt+Shift+F` | Formatar o documento |
+| `Alt+E` / `Ctrl+Alt+Shift+E` **\*** | Erros do arquivo / de todos os arquivos |
+| `Alt+Shift+E` | Liga/desliga os erros |
+
+O `lsp` usa `Ctrl+Alt+E` para ver todos os erros, mas aqui esse atalho é do
+`claude:edit`, então foi para `Ctrl+Alt+Shift+E`.
+
 ## Claude
 
 Agem no trecho selecionado ou, sem seleção, no arquivo inteiro.

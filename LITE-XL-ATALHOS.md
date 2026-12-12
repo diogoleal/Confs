@@ -1,7 +1,7 @@
 # Lite XL: todos os atalhos
 
 Lista extraída do `keymap` do Lite XL 2.1 em execução, com a configuração deste
-repositório e todos os plugins carregados (176 atalhos no total). Ficam de fora
+repositório e todos os plugins carregados. Ficam de fora
 só as teclas básicas de movimento (setas, `Home`/`End`, `PageUp`/`PageDown`
 sozinhas ou com `Shift`, `Backspace`, `Delete`) e os cliques do mouse, exceto
 os da última tabela. Os marcados com **\*** foram adicionados por esta
@@ -17,6 +17,22 @@ padrão do Lite XL e dos plugins dele.
 | `Ctrl+Alt+V` | `claude:review`: revisa o código |
 | `Ctrl+Alt+E` | `claude:edit`: reescreve seguindo uma instrução |
 | `Ctrl+Alt+C` | `claude:cancel`: interrompe a resposta |
+
+## LSP: Python, Bash e Markdown
+
+| Atalho | Comando |
+|---|---|
+| `Ctrl+Space` | Autocompletar |
+| `Ctrl+Shift+Space` | Assinatura da função |
+| `Alt+A` / `Alt+Shift+A` | Documentação do símbolo (popup / aba) |
+| `Alt+D` / `Alt+Shift+D` | Ir para a definição / implementação |
+| `Alt+F` | Referências |
+| `Alt+R` | Renomear o símbolo |
+| `Alt+S` / `Alt+Shift+S` | Símbolos do arquivo / do projeto |
+| `Alt+C` | Hierarquia de chamadas |
+| `Alt+Shift+F` | Formatar o documento |
+| `Alt+E` / `Ctrl+Alt+Shift+E` **\*** | Erros do arquivo / de todos os arquivos |
+| `Alt+Shift+E` | Liga/desliga os erros |
 
 ## Geral e arquivos
 

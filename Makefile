@@ -3,6 +3,12 @@ BIN := $(HOME)/bin
 LIB := $(HOME)/lib
 LITE_XL_PLUGINS_REV := 6e4aa640d679decd67d2c0b677ede52ef70a7bf9
 LITE_XL_LANGS := make sh yaml toml json go rust ini env diff kdl tex bib pkgbuild ssh_config ts
+LITE_XL_EXTRAS := bracketmatch autoinsert selectionhighlight minimap
+# Plugins that live in their own repos: <url> <commit> <path under ~/.config/lite-xl>
+LITE_XL_GIT := \
+	https://github.com/lite-xl/lite-xl-lsp,122e3f09dbf811fe94618fe5d048950103a19612,plugins/lsp \
+	https://github.com/lite-xl/lite-xl-widgets,61789bdc87d52ba7838927af9aa2671efdcea185,libraries/widget \
+	https://github.com/vincens2005/lite-xl-gitdiff-highlight,f0e02b6a7299acbeb4a5f137b26830a6cca96cc8,plugins/gitdiff_highlight
 
 all: setup arch fish kubectl k3s emacs latex kitty zellij virt newsboat lite-xl
 pacman: all
@@ -187,6 +193,8 @@ clean:
 	rm -f ~/.config/borgmatic/config.yaml ~/.config/systemd/user/borgmatic.{service,timer}
 	rm -f ~/.config/lite-xl/{init.lua,plugins/omarchy.lua,plugins/claude.lua}
 	rm -f ~/.config/lite-xl/plugins/language_*.lua ~/.local/bin/lite-xl-editor
+	rm -f ~/.config/lite-xl/plugins/{bracketmatch,autoinsert,selectionhighlight,minimap}.lua
+	rm -rf ~/.config/lite-xl/plugins/{lsp,gitdiff_highlight} ~/.config/lite-xl/libraries/widget
 	rm -f ~/.config/omarchy/hooks/{theme-set.d,font-set.d}/lite-xl-sync
 	sudo rm -f /etc/pacman.d/hooks/clean-cache.hook
 
@@ -197,8 +205,9 @@ newsboat:
 	ln -sfn $(DIR_CONF)/.config/newsboat/scripts ~/.config/newsboat/scripts
 
 lite-xl:
-	sudo pacman -S --needed --noconfirm lite-xl
-	mkdir -p ~/.config/lite-xl/plugins
+	# Language servers for the LSP plugin: Python, Bash (+ shellcheck), Markdown.
+	sudo pacman -S --needed --noconfirm lite-xl pyright bash-language-server shellcheck marksman
+	mkdir -p ~/.config/lite-xl/plugins ~/.config/lite-xl/libraries
 	mkdir -p ~/.config/omarchy/hooks/theme-set.d ~/.config/omarchy/hooks/font-set.d
 	ln -sf $(DIR_CONF)/.config/lite-xl/init.lua $(HOME)/.config/lite-xl/init.lua
 	ln -sf $(DIR_CONF)/.config/lite-xl/plugins/omarchy.lua $(HOME)/.config/lite-xl/plugins/omarchy.lua
@@ -209,6 +218,15 @@ lite-xl:
 	for lang in $(LITE_XL_LANGS); do \
 		curl -fsSL -o $(HOME)/.config/lite-xl/plugins/language_$$lang.lua \
 			https://raw.githubusercontent.com/lite-xl/lite-xl-plugins/$(LITE_XL_PLUGINS_REV)/plugins/language_$$lang.lua || exit 1; \
+	done
+	for p in $(LITE_XL_EXTRAS); do \
+		curl -fsSL -o $(HOME)/.config/lite-xl/plugins/$$p.lua \
+			https://raw.githubusercontent.com/lite-xl/lite-xl-plugins/$(LITE_XL_PLUGINS_REV)/plugins/$$p.lua || exit 1; \
+	done
+	for entry in $(LITE_XL_GIT); do \
+		url=$${entry%%,*}; rest=$${entry#*,}; rev=$${rest%%,*}; path=$${rest#*,}; d=$(HOME)/.config/lite-xl/$$path; \
+		[ -d $$d/.git ] || git clone -q $$url $$d || exit 1; \
+		git -C $$d fetch -q origin && git -C $$d checkout -q $$rev || exit 1; \
 	done
 	# Omarchy's default editor; `omarchy default editor` has no Lite XL entry, but
 	# omarchy-launch-editor runs whatever command this state file names.
