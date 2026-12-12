@@ -16,3 +16,42 @@ https://anatopia.com.br/feed/ "anatopia" rpg
 https://www.oraculocinzento.com/blog-feed.xml "~oraculocinzento" rpg
 https://olddragon.com.br/noticias.atom "Old Dragon" rpg
 https://stephango.com/feed.xml "~Steph Ango - Obsidian"
+
+# Magic: The Gathering (importados do OPML mtg-commander-feeds)
+https://commandersherald.com/feed "~Commander's Herald" MTG commander
+https://blog.cardkingdom.com/feed "~Card Kingdom Blog" MTG commander
+https://mtggoldfish.com/feed "~MTGGoldfish" MTG commander
+https://feeds.transistor.fm/the-magic-the-gathering-story-podcast "~The Magic Story Podcast" MTG lore podcast
+https://draftsim.com/feed "~Draftsim" MTG lore
+https://mtgrocks.com/feed "~MTG Rocks" MTG cartas
+https://magicspoiler.com/feed "~Magic Spoiler" MTG cartas
+https://articles.starcitygames.com/feed "~Star City Games" MTG geral
+https://mtgsalvation.com/articles.rss "~MTG Salvation" MTG geral
+
+# Podcasts (importados do OPML all-subscriptions)
+https://www.spreaker.com/show/3549440/episodes/feed "~Do Zero ao Topo" podcast
+http://feeds.feedburner.com/inglestodososdias "~Inglês Todos os Dias" podcast
+https://anchor.fm/s/ac0f2b0/podcast/rss podcast
+https://anchor.fm/s/122df228/podcast/rss podcast
+https://anchor.fm/s/3a943b28/podcast/rss podcast
+https://podcast.ubook.com/rss/1095 podcast
+https://feeds.megaphone.fm/GLT1412515089 "~The Joe Rogan Experience" podcast
+https://anchor.fm/s/1cf549f4/podcast/rss podcast
+http://rss.castbox.fm/everest/726c8b43015b4dc0af8583fa2a3ec12d.xml podcast
+https://anchor.fm/s/4f10bbbc/podcast/rss podcast
+https://anchor.fm/s/fc74082c/podcast/rss podcast
+https://anchor.fm/s/4c46462c/podcast/rss podcast
+https://anchor.fm/s/1c327e60/podcast/rss "~Bit de Prosa" podcast
+https://anchor.fm/s/f064cfa8/podcast/rss podcast
+https://www.omnycontent.com/d/playlist/f7f86f6a-2fbd-4ac7-ab53-b01900e5d187/8e96c5b1-f153-42e1-bb22-b08a016a10ec/fed3ded9-d22a-4012-b134-b08a016a119e/podcast.rss podcast
+https://anchor.fm/s/20ca84e0/podcast/rss podcast
+https://api.substack.com/feed/podcast/555911/s/25883.rss podcast
+https://universohq.com/category/podcast/feed/?nocache podcast
+https://revistainspirec.com.br/feed/podcast/?nocache podcast
+https://feeds.megaphone.fm/ZIONCOMERCIODELIVROSOUTROSLTDA2312146188 podcast
+https://gigahertz.fm/podcasts/olamundo/feed.rss podcast
+https://anchor.fm/s/8097948/podcast/rss podcast
+https://podcasts.files.bbci.co.uk/p02pc9zn.rss "~The English We Speak" podcast
+https://www.omnycontent.com/d/playlist/f7f86f6a-2fbd-4ac7-ab53-b01900e5d187/a2d0b78e-b544-4789-9c58-b03d0017e1af/d68a3bf3-bb43-4282-a70b-b03d0017e1d9/podcast.rss podcast
+https://anchor.fm/s/fcc45ef8/podcast/rss podcast
+https://podcasts.files.bbci.co.uk/p02pc9tn.rss "~6 Minute English" podcast
