@@ -51,7 +51,7 @@ There is no test suite or lint step; CI is limited to `.github/workflows/opencod
 - **`newsboat/`** — [Newsboat](https://newsboat.org) feed reader, set up for Omarchy
   - `config` — colors from the terminal's ANSI palette (so it follows `omarchy theme set`), links open through `omarchy-launch-browser`, new items raise a desktop notification, vim-style keys. Macros (`,` then the letter): `,v` opens the link in mpv, `,y` copies it, `,i` opens the article's images in Omaview, `,p` shows the article with its images drawn in the terminal (needs `chafa`; scroll with the terminal's scrollback, any key goes back).
   - `urls` — the feed list, one per line: `URL "~Name" tag...`
-  - `scripts/` — `images-viewer` and `images-pager`, used by `,i` and `,p`. Images are downloaded to `$XDG_RUNTIME_DIR/newsboat-images` and dropped after an hour.
+  - `scripts/` — `launch` opens Newsboat in foot at font size 16 (`NEWSBOAT_FONT_SIZE` overrides it) or focuses the open window; `images-viewer` and `images-pager`, used by `,i` and `,p`. Images are downloaded to `$XDG_RUNTIME_DIR/newsboat-images` and dropped after an hour.
   - Launcher entry and the `Super + Shift + R` binding live outside this repo (`omarchy tui install`, `~/.config/hypr/bindings.lua`).
 - **`lite-xl/`** — [Lite XL](https://lite-xl.com), a light, open source editor similar to Sublime Text
   - `init.lua` — 4-space soft tabs, 100-column ruler, trims trailing whitespace on save, hides build/venv folders, uses UI scale 1 (Omarchy's `GDK_SCALE=2` made it twice as big), sets up the Python, Bash and Markdown language servers, and adds `Ctrl+B` (toggle the tree) and `Alt+Z` (toggle word wrap). Keyboard shortcuts: [`.config/lite-xl/README.md`](.config/lite-xl/README.md).
